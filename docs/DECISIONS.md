@@ -165,3 +165,12 @@ product images are lost. The API logs one warning at boot saying exactly that ra
 this is a supported setup, just a lossy one. Invoice PDFs are unaffected because they re-render on demand
 (ADR-021). Switching later is two dashboard settings and a re-seed, with no code change, because the seed now
 writes its placeholder images through the storage interface rather than straight to disk.
+
+**ADR-027 · 12 Dec 2026 · A missing seed placeholder is drawn again, not answered with a 404.** On local storage
+Render's disk is wiped on every deploy, restart and wake from the free tier's sleep, and the database kept
+pointing at `/uploads/seed/*.webp` files that were no longer there, so every product on the live site showed a
+broken image. Those files are generated from the seed data (ADR-006), so the API now redraws any missing one on
+its first request, serves it, and writes it back so the next request is a plain static file — the same idea as
+the invoice PDFs (ADR-021). It reads only the seed data, never the database, and only ever redraws a file name
+the seed itself would have written. Photos uploaded in admin cannot be redrawn: those still need
+`STORAGE_PROVIDER=cloudinary` (ADR-026), and this change does not make local storage safe for them.

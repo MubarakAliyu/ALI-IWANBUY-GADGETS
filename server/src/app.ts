@@ -14,6 +14,7 @@ import { env, isTest } from "./config/env.js";
 import { logger } from "./lib/logger.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
 import { sanitiseRequest } from "./middleware/sanitise.js";
+import { seedImageFallback } from "./middleware/seed-images.js";
 import { apiRouter } from "./routes/index.js";
 
 const JSON_BODY_LIMIT = "1mb";
@@ -50,6 +51,8 @@ export function createApp(): Express {
       index: false,
     }),
   );
+  // A seeded placeholder that the host's disk lost is drawn again rather than answered with a 404 (ADR-027).
+  app.use("/uploads/seed", seedImageFallback);
 
   app.get("/api/health", (_req: Request, res: Response) => {
     const states: Record<number, string> = { 0: "down", 1: "up", 2: "connecting", 3: "disconnecting" };
