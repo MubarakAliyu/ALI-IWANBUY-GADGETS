@@ -140,7 +140,7 @@ works — the shop runs, the seeded catalogue has its images, invoices download 
 
 |                                       |                                                                                                                                                                           |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seeded product images                 | Lost on redeploy. Re-run the seed (step 7) to put them back.                                                                                                              |
+| Seeded product images                 | Safe. They are generated placeholders, so the API draws any missing one again the first time it is asked for, and saves it back to disk (ADR-027). No re-seed needed.     |
 | Images uploaded through the dashboard | **Lost on redeploy, permanently.** Nothing re-creates them.                                                                                                               |
 | Invoice PDFs                          | Safe. They are re-rendered from the order and Store Settings whenever the stored file is missing (ADR-021), so a customer downloading last month's invoice still gets it. |
 | Everything else                       | Safe — it is all in Atlas.                                                                                                                                                |
@@ -311,11 +311,11 @@ A leading space before `NODE_ENV` keeps the whole line out of your shell history
 | `ALLOW_DEMO_SEED=true`                    | The explicit opt-in. Without it the seed refuses, because it replaces the catalogue, the customers and the whole order history.                                                                                                    |
 | The four `DEMO_*`                         | The accounts it creates. Without all four it refuses and names the ones that are missing.                                                                                                                                          |
 
-> **`STORAGE_PROVIDER=local` writes the images to the machine you run this on, not to Render.** On the live
-> site the catalogue will show broken images until Render's own disk has them. The simplest fix on the free
-> tier is to run the seed, then **Manual Deploy → Clear build cache & deploy** so Render rebuilds and runs its
-> own seed — or to move to `cloudinary`, where the images are on the CDN and this problem disappears. With
-> Cloudinary set, the command above run from anywhere puts the images where both can see them.
+> **`STORAGE_PROVIDER=local` writes the images to the machine you run this on, not to Render.** That no longer
+> matters for the seeded placeholders: the API on Render draws each one again the first time it is asked for
+> and keeps it on its own disk until the next restart, when it draws it again (ADR-027). Render never runs the
+> seed itself. With `cloudinary` set, the command above run from anywhere puts the images on the CDN, where
+> both can see them.
 
 It refuses without `ALLOW_DEMO_SEED=true`, and it replaces the catalogue, the customers and the order
 history — never run it against a shop that is actually trading. The demo sign-ins it prints are also written

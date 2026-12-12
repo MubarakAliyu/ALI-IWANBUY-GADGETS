@@ -18,6 +18,7 @@ import { SEED_PRODUCTS } from "./data/products.js";
 import { SEED_BRANDS, SEED_CATEGORIES } from "./data/taxonomy.js";
 import { STORE_SETTINGS } from "./data/store-settings.js";
 import { writePlaceholderImage } from "./placeholder-image.js";
+import { placeholderSpecFor } from "./placeholders.js";
 import { demoAdmins, seedAdmins, seedCustomers, seedOrderHistory } from "./demo.js";
 import { writeDemoAccounts } from "./demo-accounts.js";
 import { resolveDemoCredentials } from "./demo-credentials.js";
@@ -85,12 +86,7 @@ export async function seedCatalogue(): Promise<{ categories: number; brands: num
 
     const slug = slugify(seed.name);
     const modelCode = suggestModelCode(seed.name, brand.name);
-    const imageUrl = await writePlaceholderImage({
-      slug,
-      brand: brand.name,
-      name: seed.name.replace(new RegExp(`^${brand.name}\\s+`, "i"), ""),
-      silhouette: seed.silhouette,
-    });
+    const imageUrl = await writePlaceholderImage(placeholderSpecFor(seed, brand.name));
 
     await Product.create({
       name: seed.name,

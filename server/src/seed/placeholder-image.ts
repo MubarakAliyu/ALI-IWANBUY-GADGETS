@@ -147,15 +147,24 @@ export function placeholderSvg(options: { brand: string; name: string; silhouett
  * images wherever that deployment keeps uploads — a folder today, a CDN the day Cloudinary is switched on —
  * without this file knowing which (Batch 3 Part H.1).
  */
-export async function writePlaceholderImage(options: {
+export async function writePlaceholderImage(options: PlaceholderSpec): Promise<string> {
+  const webp = await renderPlaceholderWebp(options);
+
+  const stored = await storage.put("seed", `${options.slug}.webp`, webp, "image/webp");
+  return stored.url;
+}
+
+/** What a placeholder is drawn from. The same four values always give the same picture. */
+export type PlaceholderSpec = {
   slug: string;
   brand: string;
   name: string;
   silhouette: Silhouette;
-}): Promise<string> {
-  const svg = placeholderSvg(options);
-  const webp = await sharp(Buffer.from(svg)).webp({ quality: 88 }).toBuffer();
+};
 
-  const stored = await storage.put("seed", `${options.slug}.webp`, webp, "image/webp");
-  return stored.url;
+/** Draw a placeholder and rasterise it to the WebP the catalogue points at, without storing it anywhere. */
+export async function renderPlaceholderWebp(options: Omit<PlaceholderSpec, "slug">): Promise<Buffer> {
+  return sharp(Buffer.from(placeholderSvg(options)))
+    .webp({ quality: 88 })
+    .toBuffer();
 }
