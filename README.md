@@ -1,5 +1,13 @@
 # ALI_IWANBUY Gadgets — E-Commerce (MERN)
 
+> **Live demo:** https://ali-iwanbuy-gadgets.vercel.app · **Admin:** https://ali-iwanbuy-gadgets.vercel.app/admin/login
+> **Report:** [Report.md](Report.md) · **Presentation (PDF):** [ALI-IWANBUY-Gadgets-Presentation.pdf](ALI-IWANBUY-Gadgets-Presentation.pdf) · **Screenshots:** [Screenshots/](Screenshots/) · **API reference:** [docs/API.md](docs/API.md)
+>
+> Full-stack MERN app: React (Next.js 15) frontend on Vercel, Node.js/Express API on Render, MongoDB Atlas database.
+> Demo login details are provided to the instructor separately. The free API may take up to a minute to wake on the first visit.
+
+![ALI IWANBUY Gadgets — home page](Screenshots/home-desktop.png)
+
 Online storefront and admin dashboard for **ALI_IWANBUY INTEGRATED SERVICE LTD**, a phones and gadgets store in
 Birnin Kebbi, Kebbi State, Nigeria. Built by **Starnova Labs**. _Clean. Modern. Reliable._
 
